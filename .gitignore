@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astral-keys/
+.env
+.env.*
+contracts/target/
+*.wasm
+.DS_Store
+dashboard/dist/
+coverage/
+.cursor/
