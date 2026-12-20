@@ -1,0 +1,6 @@
+{
+  "at": "2026-12-20T10:16:00.000Z",
+  "decision": "local-seed",
+  "reason": "Windows Security opened for astral-prf-check on localhost, but the default authenticator was a USB security key and then a phone QR code. No stable 32-byte PRF output was returned. The wallet keeps the passkey path when PRF works, and uses the labelled LOCAL SEED fallback otherwise.",
+  "page": "/prf.html"
+}

@@ -1,0 +1,11 @@
+{
+  "hash": "26843d255267804257599bd6c9a5035acbae5c342f46d4614b0d922d382c4941",
+  "status": "confirmed",
+  "relayStatus": 200,
+  "cpu": 22301228,
+  "feeCharged": "35340",
+  "channelsDefaultCapStroops": 1000000,
+  "underCap": true,
+  "explorer": "https://stellar.expert/explorer/testnet/tx/26843d255267804257599bd6c9a5035acbae5c342f46d4614b0d922d382c4941",
+  "error": null
+}
