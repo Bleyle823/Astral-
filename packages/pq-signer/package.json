@@ -7,7 +7,9 @@
   "exports": {
     ".": "./src/index.js",
     "./src/mldsa.js": "./src/mldsa.js",
-    "./src/xmss.js": "./src/xmss.js"
+    "./src/xmss.js": "./src/xmss.js",
+    "./src/auth.js": "./src/auth.js",
+    "./src/passkey.js": "./src/passkey.js"
   },
   "scripts": {
     "test": "node --test test/*.test.js"

@@ -57,3 +57,21 @@ fn large_spend_allows_hybrid() {
         &symbol_short!("transfer"),
     );
 }
+
+#[test]
+fn session_allowed_while_normal() {
+    let (_env, policy, account) = setup(100);
+    policy.enforce_session(&account, &50i128);
+}
+
+#[test]
+#[should_panic]
+fn session_frozen_when_not_normal() {
+    let (env, policy, account) = setup(100);
+    let guardian: Address = env
+        .as_contract(&policy.address, || {
+            env.storage().instance().get(&DataKey::Guardian).unwrap()
+        });
+    guardian::GuardianClient::new(&env, &guardian).alert();
+    policy.enforce_session(&account, &1i128);
+}

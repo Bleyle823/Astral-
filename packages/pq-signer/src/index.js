@@ -5,5 +5,7 @@ export {
   hostPayload,
   ozAuthDigest,
   accountSignatureScVal,
+  sessionSignatureScVal,
   signHybrid,
 } from "./auth.js";
+export * as passkey from "./passkey.js";

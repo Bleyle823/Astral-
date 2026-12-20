@@ -203,6 +203,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "astral-factory"
+version = "0.1.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
 name = "astral-spike"
 version = "0.1.0"
 dependencies = [

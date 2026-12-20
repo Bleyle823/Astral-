@@ -8,4 +8,8 @@ test("dashboard labels replay and simulated evidence", () => {
   assert.match(src, /SIMULATED/);
   assert.match(src, /getEvents/);
   assert.match(src, /queryContract/);
+  assert.match(src, /Wallet/);
+  assert.match(src, /Agent sessions/);
+  assert.match(src, /Recovery/);
+  assert.match(src, /LOCAL SEED/);
 });
