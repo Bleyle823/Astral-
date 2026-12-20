@@ -9,3 +9,4 @@ contracts/target/
 dashboard/dist/
 coverage/
 .cursor/
+spec/states/

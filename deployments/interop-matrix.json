@@ -1,0 +1,221 @@
+﻿{
+  "generatedAt": "2026-12-20T10:01:19.884Z",
+  "rows": [
+    {
+      "level": 44,
+      "profile": "empty",
+      "context": "",
+      "format": "raw-pk-sig",
+      "ok": true,
+      "rejectsOtherContext": true,
+      "pkLen": 1312,
+      "sigLen": 2420
+    },
+    {
+      "level": 44,
+      "profile": "nido",
+      "context": "nido-mldsa-v1",
+      "format": "raw-pk-sig",
+      "ok": true,
+      "rejectsOtherContext": true,
+      "pkLen": 1312,
+      "sigLen": 2420
+    },
+    {
+      "level": 44,
+      "profile": "manatee",
+      "context": "manatee-wallet/v1",
+      "format": "raw-pk-sig",
+      "ok": true,
+      "rejectsOtherContext": true,
+      "pkLen": 1312,
+      "sigLen": 2420
+    },
+    {
+      "level": 44,
+      "profile": "astral",
+      "context": "astral/v1",
+      "format": "raw-pk-sig",
+      "ok": true,
+      "rejectsOtherContext": true,
+      "pkLen": 1312,
+      "sigLen": 2420
+    },
+    {
+      "level": 44,
+      "profile": "pq-tour",
+      "context": "stellar-pq-account:v1",
+      "format": "raw-pk-sig",
+      "ok": true,
+      "rejectsOtherContext": true,
+      "pkLen": 1312,
+      "sigLen": 2420
+    },
+    {
+      "level": 65,
+      "profile": "empty",
+      "context": "",
+      "format": "raw-pk-sig",
+      "ok": true,
+      "rejectsOtherContext": true,
+      "pkLen": 1952,
+      "sigLen": 3309
+    },
+    {
+      "level": 65,
+      "profile": "nido",
+      "context": "nido-mldsa-v1",
+      "format": "raw-pk-sig",
+      "ok": true,
+      "rejectsOtherContext": true,
+      "pkLen": 1952,
+      "sigLen": 3309
+    },
+    {
+      "level": 65,
+      "profile": "manatee",
+      "context": "manatee-wallet/v1",
+      "format": "raw-pk-sig",
+      "ok": true,
+      "rejectsOtherContext": true,
+      "pkLen": 1952,
+      "sigLen": 3309
+    },
+    {
+      "level": 65,
+      "profile": "astral",
+      "context": "astral/v1",
+      "format": "raw-pk-sig",
+      "ok": true,
+      "rejectsOtherContext": true,
+      "pkLen": 1952,
+      "sigLen": 3309
+    },
+    {
+      "level": 65,
+      "profile": "pq-tour",
+      "context": "stellar-pq-account:v1",
+      "format": "raw-pk-sig",
+      "ok": true,
+      "rejectsOtherContext": true,
+      "pkLen": 1952,
+      "sigLen": 3309
+    },
+    {
+      "level": 87,
+      "profile": "empty",
+      "context": "",
+      "format": "raw-pk-sig",
+      "ok": true,
+      "rejectsOtherContext": true,
+      "pkLen": 2592,
+      "sigLen": 4627
+    },
+    {
+      "level": 87,
+      "profile": "nido",
+      "context": "nido-mldsa-v1",
+      "format": "raw-pk-sig",
+      "ok": true,
+      "rejectsOtherContext": true,
+      "pkLen": 2592,
+      "sigLen": 4627
+    },
+    {
+      "level": 87,
+      "profile": "manatee",
+      "context": "manatee-wallet/v1",
+      "format": "raw-pk-sig",
+      "ok": true,
+      "rejectsOtherContext": true,
+      "pkLen": 2592,
+      "sigLen": 4627
+    },
+    {
+      "level": 87,
+      "profile": "astral",
+      "context": "astral/v1",
+      "format": "raw-pk-sig",
+      "ok": true,
+      "rejectsOtherContext": true,
+      "pkLen": 2592,
+      "sigLen": 4627
+    },
+    {
+      "level": 87,
+      "profile": "pq-tour",
+      "context": "stellar-pq-account:v1",
+      "format": "raw-pk-sig",
+      "ok": true,
+      "rejectsOtherContext": true,
+      "pkLen": 2592,
+      "sigLen": 4627
+    }
+  ],
+  "wallets": {
+    "perch": {
+      "levels": [
+        65
+      ],
+      "profiles": [
+        "nido"
+      ],
+      "formats": [
+        "xdr"
+      ]
+    },
+    "manatee": {
+      "levels": [
+        44,
+        65,
+        87
+      ],
+      "profiles": [
+        "manatee"
+      ],
+      "formats": [
+        "raw-pk-sig"
+      ]
+    },
+    "astral": {
+      "levels": [
+        44,
+        65,
+        87
+      ],
+      "profiles": [
+        "empty",
+        "nido",
+        "manatee",
+        "astral",
+        "pq-tour"
+      ],
+      "formats": [
+        "raw-pk-sig",
+        "xdr"
+      ]
+    },
+    "pq-tour": {
+      "levels": [
+        65
+      ],
+      "profiles": [
+        "pq-tour"
+      ],
+      "formats": [
+        "raw-sig"
+      ]
+    },
+    "sdk-example": {
+      "levels": [
+        65
+      ],
+      "profiles": [
+        "empty"
+      ],
+      "formats": [
+        "raw-sig"
+      ]
+    }
+  }
+}
