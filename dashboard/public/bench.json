@@ -1,33 +1,37 @@
 {
-  "measuredAt": "2026-12-20T00:50:11.978Z",
+  "measuredAt": "2026-12-20T10:00:00.000Z",
   "protocol": 30,
-  "ledger": 6340831,
   "health": "healthy",
   "spike": {
     "sha256": 9452,
     "mldsa65": 2549430,
     "xmssWorst": 9600000,
-    "slhDsaEstimate": [
-      37800000,
-      75600000
-    ],
+    "slhDsaEstimate": [37800000, 75600000],
     "txCpuLimit": 400000000,
     "testHostDefaultCpuLimit": 100000000
   },
   "testnet": {
     "mldsa": {
-      "hash": "22667c5795373d2144af1c098c34bd7f12cd4e6a1e84ce388cdb29c94424e312",
+      "hash": "fb3dfc5438fe5eed9b01e398abb7085c846c046aceaeb0b5cbbbdd6eb951d65f",
       "status": "SUCCESS",
       "hybrid": false,
-      "cpu": 4935329,
-      "explorer": "https://stellar.expert/explorer/testnet/tx/22667c5795373d2144af1c098c34bd7f12cd4e6a1e84ce388cdb29c94424e312"
+      "cpu": 5124173,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fb3dfc5438fe5eed9b01e398abb7085c846c046aceaeb0b5cbbbdd6eb951d65f"
     },
     "hybrid": {
-      "hash": "8662547f1cee85ef66e383d9706fba98a35e610030060e8cf4cd8da1f2b9d0aa",
+      "hash": "b74e8e81cc18051b9d35b77d0cbbf8cb6b5b9defef4420ffaf985f34912d0205",
       "status": "SUCCESS",
       "hybrid": true,
-      "cpu": 24013494,
-      "explorer": "https://stellar.expert/explorer/testnet/tx/8662547f1cee85ef66e383d9706fba98a35e610030060e8cf4cd8da1f2b9d0aa"
+      "cpu": 23193691,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b74e8e81cc18051b9d35b77d0cbbf8cb6b5b9defef4420ffaf985f34912d0205"
+    },
+    "relay": {
+      "hash": "26843d255267804257599bd6c9a5035acbae5c342f46d4614b0d922d382c4941",
+      "status": "SUCCESS",
+      "hybrid": true,
+      "cpu": 22301228,
+      "feeCharged": 35340,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/26843d255267804257599bd6c9a5035acbae5c342f46d4614b0d922d382c4941"
     },
     "slh": {
       "hash": "53a8ae51d4a3ed47b305468ab3ecdcbf0010cc1a370f7dae444f3d658820d596",
