@@ -5,23 +5,19 @@
 //! Node:       `H(0x01 || left || right)`
 //!
 //! `key_data` is `root || seed || height` (65 bytes). `sig_data` is
-//! `leaf:u32 || sig[67] || path[height]`. A successful `verify` burns the leaf.
-//! A reused leaf or a signature that does not reconstruct the root returns `false`.
+//! `leaf:u32 || sig[67] || path[height]`. A signature that does not reconstruct
+//! the root returns `false`.
+//!
+//! The verifier is stateless. It never records which leaves were used, so anyone
+//! can call it with a signature seen in public without side effects. The account
+//! that owns the key records used leaves and rejects reuse.
 #![no_std]
 
-use soroban_sdk::{
-    contract, contracterror, contractimpl, contracttype, panic_with_error, Bytes, BytesN, Env, Vec,
-};
+use soroban_sdk::{contract, contracterror, contractimpl, panic_with_error, Bytes, BytesN, Env, Vec};
 
 pub const LEN: u32 = 67;
 pub const W: u8 = 16;
 pub const KEY_LEN: u32 = 65;
-
-#[contracttype]
-#[derive(Clone)]
-pub enum DataKey {
-    Used(BytesN<32>, u32),
-}
 
 #[contracterror]
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]
@@ -64,27 +60,14 @@ impl XmssVerifier {
             return false;
         }
 
-        let key_id = e.crypto().sha256(&key_data).to_bytes();
-        if is_used(&e, &key_id, leaf) {
-            return false;
-        }
-
         let mut msg = [0u8; 32];
         hash.copy_into_slice(&mut msg);
         let computed = compute_root(&e, &seed, leaf, &msg, &sig_data, height);
         let root_n: BytesN<32> = root.try_into().unwrap();
-        if computed != root_n {
-            return false;
-        }
-
-        mark_used(&e, &key_id, leaf);
-        e.storage()
-            .persistent()
-            .extend_ttl(&DataKey::Used(key_id, leaf >> 7), 100_000, 500_000);
-        true
+        computed == root_n
     }
 
-    /// View-only check that does not burn the leaf. Used by fraud challenges.
+    /// Same check as `verify`. Kept so existing callers keep working.
     pub fn verify_view(e: Env, hash: Bytes, key_data: Bytes, sig_data: Bytes) -> bool {
         if key_data.len() != KEY_LEN || hash.len() != 32 {
             return false;
@@ -112,9 +95,17 @@ impl XmssVerifier {
         computed == root_n
     }
 
-    pub fn is_used(e: Env, key_data: Bytes, leaf: u32) -> bool {
-        let key_id = e.crypto().sha256(&key_data).to_bytes();
-        is_used(&e, &key_id, leaf)
+    /// Leaf index carried in the first four bytes of `sig_data`.
+    pub fn leaf_of(e: Env, sig_data: Bytes) -> u32 {
+        if sig_data.len() < 4 {
+            panic_with_error!(&e, Error::SigDataInvalid);
+        }
+        u32::from_be_bytes([
+            sig_data.get(0).unwrap(),
+            sig_data.get(1).unwrap(),
+            sig_data.get(2).unwrap(),
+            sig_data.get(3).unwrap(),
+        ])
     }
 
     pub fn canonicalize_key(e: Env, key_data: Bytes) -> Bytes {
@@ -131,23 +122,6 @@ impl XmssVerifier {
         }
         out
     }
-}
-
-fn is_used(e: &Env, key_id: &BytesN<32>, leaf: u32) -> bool {
-    let word: u128 = e
-        .storage()
-        .persistent()
-        .get(&DataKey::Used(key_id.clone(), leaf >> 7))
-        .unwrap_or(0);
-    word & (1u128 << (leaf & 127)) != 0
-}
-
-fn mark_used(e: &Env, key_id: &BytesN<32>, leaf: u32) {
-    let slot = DataKey::Used(key_id.clone(), leaf >> 7);
-    let word: u128 = e.storage().persistent().get(&slot).unwrap_or(0);
-    e.storage()
-        .persistent()
-        .set(&slot, &(word | (1u128 << (leaf & 127))));
 }
 
 fn digits(msg: &[u8; 32]) -> [u8; 67] {

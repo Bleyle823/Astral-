@@ -25,6 +25,7 @@ pub enum Error {
     NeedHybrid = 2,
     NeedHash = 3,
     Alert = 4,
+    SessionFrozen = 5,
 }
 
 #[contract]
@@ -79,6 +80,20 @@ impl AgilityPolicy {
             panic_with_error!(&e, Error::NeedPq);
         }
         let _ = NORMAL;
+    }
+
+    /// Agent sessions run only while the guardian is NORMAL. Any other state
+    /// freezes every session until the owner acts with the owner keys.
+    pub fn enforce_session(e: Env, _account: Address, _amount: i128) {
+        let guardian: Address = e.storage().instance().get(&DataKey::Guardian).unwrap();
+        let state: u32 = e.invoke_contract(
+            &guardian,
+            &Symbol::new(&e, "state"),
+            soroban_sdk::vec![&e],
+        );
+        if state != NORMAL {
+            panic_with_error!(&e, Error::SessionFrozen);
+        }
     }
 
     pub fn threshold(e: Env) -> i128 {

@@ -5,5 +5,6 @@ export {
   hostPayload,
   ozAuthDigest,
   accountSignatureScVal,
+  sessionSignatureScVal,
   signHybrid,
 } from "./auth.js";

@@ -14,7 +14,7 @@
   ],
   "ledger": {
     "protocol_version": 30,
-    "sequence_number": 0,
+    "sequence_number": 1000,
     "timestamp": 0,
     "network_id": "0000000000000000000000000000000000000000000000000000000000000000",
     "base_reserve": 0,
@@ -43,7 +43,7 @@
           },
           "ext": "v0"
         },
-        "live_until": 4095
+        "live_until": 5095
       },
       {
         "entry": {
@@ -66,7 +66,7 @@
           },
           "ext": "v0"
         },
-        "live_until": 4095
+        "live_until": 5095
       },
       {
         "entry": {
@@ -174,7 +174,7 @@
           },
           "ext": "v0"
         },
-        "live_until": 4095
+        "live_until": 5095
       },
       {
         "entry": {
@@ -222,7 +222,7 @@
           },
           "ext": "v0"
         },
-        "live_until": 4095
+        "live_until": 5095
       },
       {
         "entry": {
@@ -267,12 +267,36 @@
                       "key": {
                         "vec": [
                           {
+                            "symbol": "NextSession"
+                          }
+                        ]
+                      },
+                      "val": {
+                        "u32": 1
+                      }
+                    },
+                    {
+                      "key": {
+                        "vec": [
+                          {
                             "symbol": "Policy"
                           }
                         ]
                       },
                       "val": {
                         "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMDR4"
+                      }
+                    },
+                    {
+                      "key": {
+                        "vec": [
+                          {
+                            "symbol": "RecoveryKey"
+                          }
+                        ]
+                      },
+                      "val": {
+                        "bytes": "ed1948599011b50c91bfdb8ffc98a6939a47dbaacaec76a108de600bf1b1fe24030303030303030303030303030303030303030303030303030303030303030304"
                       }
                     },
                     {
@@ -306,7 +330,7 @@
           },
           "ext": "v0"
         },
-        "live_until": 4095
+        "live_until": 501000
       },
       {
         "entry": {
@@ -320,7 +344,7 @@
           },
           "ext": "v0"
         },
-        "live_until": 4095
+        "live_until": 5095
       },
       {
         "entry": {
@@ -334,7 +358,7 @@
           },
           "ext": "v0"
         },
-        "live_until": 4095
+        "live_until": 5095
       },
       {
         "entry": {
@@ -348,7 +372,7 @@
           },
           "ext": "v0"
         },
-        "live_until": 4095
+        "live_until": 5095
       },
       {
         "entry": {
@@ -362,7 +386,7 @@
           },
           "ext": "v0"
         },
-        "live_until": 4095
+        "live_until": 501000
       },
       {
         "entry": {
@@ -376,7 +400,7 @@
           },
           "ext": "v0"
         },
-        "live_until": 4095
+        "live_until": 5095
       }
     ]
   },
