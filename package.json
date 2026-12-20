@@ -1,0 +1,28 @@
+{
+  "name": "astral",
+  "private": true,
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "packages/pq-signer",
+    "packages/cli",
+    "packages/pq-vectors",
+    "packages/pq-bench",
+    "agent",
+    "dashboard"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces --if-present",
+    "demo": "npm run demo --workspace=agent",
+    "dashboard": "npm run dev --workspace=dashboard",
+    "bench": "node packages/pq-bench/src/bench.js",
+    "qpp": "node scripts/qpp-scan.mjs",
+    "x402": "node scripts/x402-pay.mjs",
+    "slh-bench": "node scripts/slh-bench.mjs"
+  },
+  "dependencies": {
+    "@x402/core": "^2.34.0",
+    "@x402/fetch": "^2.34.0",
+    "@x402/stellar": "^2.34.0"
+  }
+}
