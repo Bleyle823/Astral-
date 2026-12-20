@@ -1,0 +1,13 @@
+{
+  "name": "@astral/pq-vectors",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "matrix": "node src/matrix.js"
+  },
+  "dependencies": {
+    "@astral/pq-signer": "0.1.0"
+  }
+}

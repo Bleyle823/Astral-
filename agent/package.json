@@ -1,0 +1,14 @@
+{
+  "name": "@astral/agent",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "demo": "node src/demo.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@astral/pq-signer": "0.1.0",
+    "@stellar/stellar-sdk": "^17.0.0"
+  }
+}

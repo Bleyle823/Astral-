@@ -1,0 +1,16 @@
+{
+  "name": "@astral/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "astral": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@astral/pq-signer": "0.1.0",
+    "@stellar/stellar-sdk": "^17.0.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "contract": {
+    "address": "CBBY63MNAC4QYAEMFOKOAF5AHCLYRYGFNTXFT3F7W5FUM7U74DHLDEEL",
+    "kind": "contract",
+    "postQuantumSigner": true,
+    "format": "astral sha256(pk) commitment"
+  },
+  "classic": {
+    "address": "GCDUOCV2J2M5VWYY54KZX4ASHTFCWG3KSNFYOAYNV6OHL26A5UVMGLEM",
+    "kind": "classic",
+    "postQuantumSigner": false,
+    "note": "Classic accounts authorize with Ed25519. Stage 2 of the QPP is about these exposed keys."
+  }
+}

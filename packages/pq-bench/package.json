@@ -1,0 +1,13 @@
+{
+  "name": "@astral/pq-bench",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "bench": "node src/bench.js"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.0.0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "hybrid": false,
+  "scheme": "ML-DSA",
+  "receipt": {
+    "success": true,
+    "payer": "CBBY63MNAC4QYAEMFOKOAF5AHCLYRYGFNTXFT3F7W5FUM7U74DHLDEEL",
+    "transaction": "4e7a18ed576c329541dbbf3c2c07aa74423a6638502ffd71faedc9cfe175b739",
+    "network": "stellar:testnet"
+  },
+  "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Protected Content - x402 Stellar Demo</title>\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n  <link href=\"https://fonts.googleapis.com/css2?family=Inconsolata:wght@600;700&family=Inter:wght@400;500;600;700&display=swap\" rel=\"stylesheet\" />\n  <link rel=\"icon\"",
+  "explorer": "https://stellar.expert/explorer/testnet/tx/4e7a18ed576c329541dbbf3c2c07aa74423a6638502ffd71faedc9cfe175b739",
+  "hybridAttempt": {
+    "status": 431,
+    "note": "Hybrid ML-DSA+XMSS x402 failed with HTTP 431 Request Header Fields Too Large. Hybrid stays on the escrow and SAC path."
+  }
+}
