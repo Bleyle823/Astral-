@@ -5,6 +5,7 @@
   "license": "Apache-2.0",
   "scripts": {
     "demo": "node src/demo.js",
+    "session-demo": "node src/session-demo.js",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {

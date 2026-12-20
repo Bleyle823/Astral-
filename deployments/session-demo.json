@@ -1,0 +1,116 @@
+{
+  "at": "2026-12-20T09:57:32.190Z",
+  "log": [
+    {
+      "step": "grant",
+      "usdc": {
+        "fn": "add_session",
+        "hash": "2160f3a93dc81a5da62f6f91fc387fbd47f76450db14b1cdcc53a9038c9e382c",
+        "status": "SUCCESS",
+        "cpu": 25731926,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/2160f3a93dc81a5da62f6f91fc387fbd47f76450db14b1cdcc53a9038c9e382c",
+        "retval": 5
+      },
+      "native": {
+        "fn": "add_session",
+        "hash": "f0f55559def677a6fa6cf105d34d573db9b77a3ecec4a71a3c7285e1bf749e55",
+        "status": "SUCCESS",
+        "cpu": 25731560,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/f0f55559def677a6fa6cf105d34d573db9b77a3ecec4a71a3c7285e1bf749e55",
+        "retval": 6
+      }
+    },
+    {
+      "step": "x402",
+      "status": 200,
+      "receipt": {
+        "success": true,
+        "payer": "CAR2TUYASUUNV4ZO373RRWB2S6OTWN6YEF7RGBCBLDPNQSIHYHJDBHU7",
+        "transaction": "67074a7f4d8a82dc4a674522a9af38ca7b7a9ef77fe5c8d8269bb980df821d0a",
+        "network": "stellar:testnet"
+      }
+    },
+    {
+      "step": "escrow",
+      "lock": {
+        "fn": "lock",
+        "hash": "359f72bad77c89f6eef8e5739719bb453a230828a692ae0858d9735da89f098c",
+        "status": "SUCCESS",
+        "cpu": 6151858,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/359f72bad77c89f6eef8e5739719bb453a230828a692ae0858d9735da89f098c",
+        "retval": {
+          "0": 137,
+          "1": 45,
+          "2": 90,
+          "3": 76,
+          "4": 240,
+          "5": 8,
+          "6": 234,
+          "7": 228,
+          "8": 195,
+          "9": 84,
+          "10": 252,
+          "11": 96,
+          "12": 129,
+          "13": 174,
+          "14": 199,
+          "15": 3,
+          "16": 22,
+          "17": 189,
+          "18": 174,
+          "19": 83,
+          "20": 212,
+          "21": 206,
+          "22": 70,
+          "23": 70,
+          "24": 225,
+          "25": 75,
+          "26": 155,
+          "27": 143,
+          "28": 122,
+          "29": 245,
+          "30": 222,
+          "31": 161
+        }
+      },
+      "release": {
+        "fn": "release",
+        "hash": "6b57404b9cb713a9266aa2568e2665308108fb6a170a826348555651e05efb90",
+        "status": "SUCCESS",
+        "cpu": 5959913,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/6b57404b9cb713a9266aa2568e2665308108fb6a170a826348555651e05efb90",
+        "retval": null
+      }
+    },
+    {
+      "step": "cap",
+      "ok": true,
+      "rejected": true,
+      "error": "enforce transfer failed: HostError: Error(Auth, InvalidAction)"
+    },
+    {
+      "step": "freeze",
+      "ok": true,
+      "evidence": "SIMULATED"
+    },
+    {
+      "step": "revoke",
+      "hash": "03f513ec0b20782e43f229597e30a153b8db71aa4d27b7af0af67efbee7c8aae",
+      "status": "SUCCESS",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/03f513ec0b20782e43f229597e30a153b8db71aa4d27b7af0af67efbee7c8aae"
+    },
+    {
+      "step": "rotate",
+      "hash": "afdd1f7744182d672d0bf707a86c59ad3e42660c3f4bb040dbd92a24c8873d67",
+      "status": "SUCCESS",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/afdd1f7744182d672d0bf707a86c59ad3e42660c3f4bb040dbd92a24c8873d67"
+    },
+    {
+      "step": "restore",
+      "hash": "02edefc53dfd9076a2268d85a995033280a6c3b6d6b385b2822c8406d422d36d",
+      "status": "SUCCESS",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/02edefc53dfd9076a2268d85a995033280a6c3b6d6b385b2822c8406d422d36d"
+    }
+  ],
+  "evidence": "SIMULATED"
+}

@@ -47,6 +47,7 @@ async function main() {
     console.log("Guardian is not NORMAL; council reset so the demo can run from the start.");
     invoke(c.guardian, "astral-admin", ["reset"]);
   }
+  const scheme = invoke(c.guardian, "astral-admin", ["scheme"], ["--send=no"]).trim();
 
   console.log("\n1. Honest ML-DSA transfer (under threshold)");
   execFileSync(process.execPath, ["scripts/hybrid-tx.mjs", "--amount", "1000000"], { stdio: "inherit" });
@@ -101,7 +102,7 @@ async function main() {
     "--attester",
     d.feePayer,
     "--family",
-    "0",
+    scheme,
     "--direction",
     "0",
     "--practical",
@@ -114,7 +115,7 @@ async function main() {
     "--attester",
     a2,
     "--family",
-    "0",
+    scheme,
     "--direction",
     "0",
     "--practical",
