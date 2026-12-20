@@ -1,0 +1,42 @@
+{
+  "measuredAt": "2026-12-20T00:50:11.978Z",
+  "protocol": 30,
+  "ledger": 6340831,
+  "health": "healthy",
+  "spike": {
+    "sha256": 9452,
+    "mldsa65": 2549430,
+    "xmssWorst": 9600000,
+    "slhDsaEstimate": [
+      37800000,
+      75600000
+    ],
+    "txCpuLimit": 400000000,
+    "testHostDefaultCpuLimit": 100000000
+  },
+  "testnet": {
+    "mldsa": {
+      "hash": "22667c5795373d2144af1c098c34bd7f12cd4e6a1e84ce388cdb29c94424e312",
+      "status": "SUCCESS",
+      "hybrid": false,
+      "cpu": 4935329,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/22667c5795373d2144af1c098c34bd7f12cd4e6a1e84ce388cdb29c94424e312"
+    },
+    "hybrid": {
+      "hash": "8662547f1cee85ef66e383d9706fba98a35e610030060e8cf4cd8da1f2b9d0aa",
+      "status": "SUCCESS",
+      "hybrid": true,
+      "cpu": 24013494,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8662547f1cee85ef66e383d9706fba98a35e610030060e8cf4cd8da1f2b9d0aa"
+    },
+    "slh": {
+      "hash": "53a8ae51d4a3ed47b305468ab3ecdcbf0010cc1a370f7dae444f3d658820d596",
+      "status": "SUCCESS",
+      "verified": true,
+      "cpu": 302530056,
+      "pkLen": 32,
+      "sigLen": 7856,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/53a8ae51d4a3ed47b305468ab3ecdcbf0010cc1a370f7dae444f3d658820d596"
+    }
+  }
+}
