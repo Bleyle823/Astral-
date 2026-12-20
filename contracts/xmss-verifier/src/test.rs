@@ -105,7 +105,7 @@ fn key_data(env: &Env, k: &Key) -> Bytes {
 }
 
 #[test]
-fn valid_sig_burns_leaf() {
+fn valid_sig_verifies_without_state() {
     let env = Env::default();
     let id = env.register(XmssVerifier, ());
     let client = XmssVerifierClient::new(&env, &id);
@@ -117,8 +117,9 @@ fn valid_sig_burns_leaf() {
     let sd = Bytes::from_slice(&env, &sig);
     assert!(client.verify_view(&hash, &kd, &sd));
     assert!(client.verify(&hash, &kd, &sd));
-    assert!(client.is_used(&kd, &0));
-    assert!(!client.verify(&hash, &kd, &sd));
+    // Stateless: a second call, as a front-runner would make, changes nothing.
+    assert!(client.verify(&hash, &kd, &sd));
+    assert_eq!(client.leaf_of(&sd), 0);
 }
 
 #[test]

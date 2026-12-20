@@ -18,19 +18,28 @@ export function ozAuthDigest(preimageXdr) {
   return hostPayload(preimageXdr);
 }
 
-export function accountSignatureScVal({ mldsaSig, xmssSig }) {
+/** `session` 0 signs as the owner; any other value names an agent session. */
+export function accountSignatureScVal({ mldsaSig, xmssSig, session = 0 }) {
   return nativeToScVal(
     {
       mldsa_sig: mldsaSig instanceof Uint8Array ? mldsaSig : Uint8Array.from(mldsaSig ?? []),
+      session,
       xmss_sig: xmssSig instanceof Uint8Array ? xmssSig : Uint8Array.from(xmssSig ?? []),
     },
     {
       type: {
         mldsa_sig: ["symbol", "bytes"],
+        session: ["symbol", "u32"],
         xmss_sig: ["symbol", "bytes"],
       },
     },
   );
+}
+
+/** Signature of an agent session: ML-DSA only, scoped and capped by the account. */
+export function sessionSignatureScVal(mldsaSig, session) {
+  if (!session) throw new Error("session id required");
+  return accountSignatureScVal({ mldsaSig, xmssSig: new Uint8Array(), session });
 }
 
 export function signHybrid(payload, { mldsaKeys, xmssKey, leaf, hybrid }) {

@@ -8,6 +8,7 @@ members = [
     "agility-policy",
     "pq-escrow",
     "astral-account",
+    "astral-factory",
     "slh-dsa-verifier",
 ]
 

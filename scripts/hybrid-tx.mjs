@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   Address,
+  BASE_FEE,
   Keypair,
   Networks,
   Operation,
@@ -14,9 +15,11 @@ import {
   authorizeEntry,
   nativeToScVal,
   rpc,
+  scValToNative,
   xdr,
 } from "@stellar/stellar-sdk";
 import { mldsa, xmss, accountSignatureScVal } from "../packages/pq-signer/src/index.js";
+import { pickFreeLeaf } from "../packages/pq-signer/src/passkey.js";
 
 const deployments = JSON.parse(readFileSync("deployments/testnet.json", "utf8"));
 const pq = JSON.parse(readFileSync("D:\\astral-build\\keys\\pq.json", "utf8"));
@@ -32,7 +35,24 @@ const server = new rpc.Server(deployments.rpc);
 const accountId = deployments.contracts.astralAccount;
 const sac = deployments.nativeSac;
 
-function signPayload(payload) {
+async function usedWords() {
+  const source = await server.getAccount(fee.publicKey());
+  const tx = new TransactionBuilder(source, { fee: BASE_FEE, networkPassphrase: Networks.TESTNET })
+    .addOperation(
+      Operation.invokeContractFunction({
+        contract: accountId,
+        function: "xmss_used_words",
+        args: [xdr.ScVal.scvU32(0), xdr.ScVal.scvU32(1 << (pq.xmssHeight - 7))],
+      }),
+    )
+    .setTimeout(30)
+    .build();
+  const sim = await server.simulateTransaction(tx);
+  if (!rpc.Api.isSimulationSuccess(sim)) throw new Error(sim.error);
+  return scValToNative(sim.result.retval);
+}
+
+async function signPayload(payload) {
   const keys = {
     level: 65,
     publicKey: Uint8Array.from(Buffer.from(pq.mldsaPublic, "hex")),
@@ -46,9 +66,8 @@ function signPayload(payload) {
       Uint8Array.from(Buffer.from(pq.xmssMaster, "hex")),
       pq.xmssHeight,
     );
-    xmssSig = xmss.sign(xk, pq.nextLeaf, payload);
-    pq.nextLeaf += 1;
-    writeFileSync("D:\\astral-build\\keys\\pq.json", JSON.stringify(pq, null, 2));
+    const leaf = pickFreeLeaf(await usedWords(), pq.xmssHeight);
+    xmssSig = xmss.sign(xk, leaf, payload);
   }
   return accountSignatureScVal({ mldsaSig, xmssSig });
 }
@@ -87,7 +106,7 @@ async function main() {
     const signed = await authorizeEntry(
       entry,
       async (_preimage, signaturePayload) => ({
-        signatureScVal: signPayload(new Uint8Array(signaturePayload)),
+        signatureScVal: await signPayload(new Uint8Array(signaturePayload)),
       }),
       validUntil,
       Networks.TESTNET,
