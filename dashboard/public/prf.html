@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Astral PRF check</title>
+    <style>
+      body { font-family: Segoe UI, sans-serif; background: #0b1020; color: #e8eefc; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+      button { background: #3d6bff; color: white; border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+      pre { white-space: pre-wrap; background: #151c33; padding: 12px; border-radius: 8px; }
+      .warn { color: #ffcc66; }
+    </style>
+  </head>
+  <body>
+    <h1>Astral PRF check</h1>
+    <p>Creates a passkey, asks Windows Hello (or the platform authenticator) for the PRF extension twice, and reports whether the 32-byte output is stable. This decides passkey derivation versus the labelled local-seed fallback.</p>
+    <button id="run">Run PRF check</button>
+    <pre id="out">Idle.</pre>
+    <script type="module">
+      import * as passkey from "/src/passkey-page.js";
+      const out = document.getElementById("out");
+      document.getElementById("run").onclick = async () => {
+        out.textContent = "Waiting for the authenticator…";
+        try {
+          const result = await passkey.runPrfCheck();
+          out.textContent = JSON.stringify(result, null, 2);
+        } catch (err) {
+          out.textContent = "PRF check failed: " + err.message;
+        }
+      };
+    </script>
+  </body>
+</html>

@@ -11,5 +11,10 @@ h1 { font-weight: 600; }
 code { color: #9ad0ff; }
 button { background: #3d6bff; color: white; border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
 .warn { color: #ffcc66; }
+.tabs { display: flex; gap: 8px; margin: 12px 0; }
+.tabs button { background: #1d2747; }
+.tabs button.active { background: #3d6bff; }
+input { background: #0b1020; color: #e8eefc; border: 1px solid #2a3558; border-radius: 6px; padding: 6px; }
+pre { white-space: pre-wrap; word-break: break-all; }
 table { width: 100%; border-collapse: collapse; }
 td, th { text-align: left; padding: 6px; border-bottom: 1px solid #2a3558; }
