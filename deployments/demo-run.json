@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-20T00:49:32.066Z",
+  "log": [
+    {
+      "step": "large-mldsa",
+      "ok": true,
+      "rejected": true
+    },
+    {
+      "step": "migrate",
+      "state": "2",
+      "evidence": "SIMULATED"
+    },
+    {
+      "step": "post-migrate-mldsa",
+      "ok": true,
+      "rejected": true
+    }
+  ]
+}
